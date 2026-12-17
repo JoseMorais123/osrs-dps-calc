@@ -1,13 +1,4 @@
-import { PT_Serif, IBM_Plex_Sans } from 'next/font/google';
-
-export const pts = PT_Serif({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-pts',
-});
-
-export const ibm = IBM_Plex_Sans({
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-ibm',
-});
+/* eslint-disable */
+import localFont from "next/font/local";
+export const pts = localFont({src:[{path:"./fontfiles/pt-serif-latin-400-normal.woff2",weight:"400"},{path:"./fontfiles/pt-serif-latin-700-normal.woff2",weight:"700"}],variable:"--font-pts"});
+export const ibm = localFont({src:[{path:"./fontfiles/ibm-plex-sans-latin-100-normal.woff2",weight:"100"},{path:"./fontfiles/ibm-plex-sans-latin-200-normal.woff2",weight:"200"},{path:"./fontfiles/ibm-plex-sans-latin-300-normal.woff2",weight:"300"},{path:"./fontfiles/ibm-plex-sans-latin-400-normal.woff2",weight:"400"},{path:"./fontfiles/ibm-plex-sans-latin-500-normal.woff2",weight:"500"},{path:"./fontfiles/ibm-plex-sans-latin-600-normal.woff2",weight:"600"},{path:"./fontfiles/ibm-plex-sans-latin-700-normal.woff2",weight:"700"}],variable:"--font-ibm"});
