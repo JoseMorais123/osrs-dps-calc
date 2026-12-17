@@ -1,0 +1,1 @@
+{"name":"osrs-dps-desktop","productName":"OSRS DPS Calculator","version":"1.0.0","main":"main.js","license":"GPL-3.0","author":"unofficial build","build":{"appId":"local.osrsdps","asar":true,"files":["main.js","out/**","LICENSE"],"win":{"target":"zip","signAndEditExecutable":false}},"devDependencies":{"electron":"^41.10.7","electron-builder":"^26.18.0"}}
