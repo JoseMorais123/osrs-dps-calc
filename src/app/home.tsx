@@ -10,10 +10,6 @@ import PlayerVsNPCResultsContainer from '@/app/components/results/PlayerVsNPCRes
 import InitialLoad from '@/app/components/InitialLoad';
 import GlobalHotkeys from '@/app/components/GlobalHotkeys';
 import ManualModeBanner from '@/app/components/manual/ManualModeBanner';
-import LoadoutComparison from '@/app/components/results/LoadoutComparison';
-import TtkComparison from '@/app/components/results/TtkComparison';
-import DebugPanels from '@/app/components/results/DebugPanels';
-import NPCVersusPlayerResultsContainer from '@/app/components/results/NPCVersusPlayerResultsContainer';
 
 const Home: NextPage = () => (
   <div>
@@ -29,13 +25,6 @@ const Home: NextPage = () => (
         <MonsterContainer />
         <PlayerVsNPCResultsContainer />
       </div>
-    </div>
-    {/* Additional graphs and stuff */}
-    <div className="max-w-[1420px] mx-auto mb-8">
-      <LoadoutComparison />
-      <TtkComparison />
-      <NPCVersusPlayerResultsContainer />
-      <DebugPanels />
     </div>
     <Tooltip id="tooltip" />
     <Tooltip id="tooltip-warning" />

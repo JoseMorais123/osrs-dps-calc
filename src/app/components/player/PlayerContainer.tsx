@@ -2,6 +2,7 @@ import React from 'react';
 import LoadoutTabs from '@/app/components/player/loadouts/LoadoutTabs';
 import PlayerHeader from '@/app/components/player/header/PlayerHeader';
 import PlayerInnerContainer from '@/app/components/player/PlayerInnerContainer';
+import ManualModeToggle from '@/app/components/manual/ManualModeToggle';
 
 const PlayerContainer: React.FC = () => (
   <div className="flex flex-col w-[350px]">
@@ -12,6 +13,7 @@ const PlayerContainer: React.FC = () => (
       <PlayerHeader />
       <PlayerInnerContainer />
     </div>
+    <ManualModeToggle />
   </div>
 );
 

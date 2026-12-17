@@ -1,7 +1,6 @@
 'use client';
 
 import React, { PropsWithChildren, useState } from 'react';
-import Footer from '@/app/components/Footer';
 import Header from '@/app/components/header/Header';
 import { ThemeProvider } from 'next-themes';
 import RootStore from '@/state/RootStore';
@@ -21,7 +20,6 @@ const ClientProviders: React.FC<PropsWithChildren> = (props) => {
           <div className="grow">
             {children}
           </div>
-          <Footer />
         </main>
       </RootStoreProvider>
     </ThemeProvider>

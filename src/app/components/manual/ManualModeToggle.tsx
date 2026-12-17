@@ -11,7 +11,7 @@ const ManualModeToggle: React.FC = observer(() => {
     <>
       <button
         type="button"
-        className="underline"
+        className="btn mt-2 w-full justify-center text-sm"
         onClick={() => {
           if (preferences.manualMode) {
             preferences.update({ manualMode: false });
