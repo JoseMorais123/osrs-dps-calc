@@ -13,24 +13,24 @@ module.exports = {
       },
       colors: {
         /**
-         * This colour palette is inspired by the theme used on the OSRS Wiki.
+         * This colour palette is black with red and orange accents.
          * @see https://oldschool.runescape.wiki/w/RuneScape:Theme
          */
         body: {
-          100: '#e2dbc8',
-          200: '#d8ccb4',
-          300: '#d0bd97',
-          400: '#b8a282',
-          500: '#94866d',
+          100: '#efe6e4',
+          200: '#ddd0cd',
+          300: '#c9b6b2',
+          400: '#a98f8a',
+          500: '#8a6660',
         },
         btns: {
-          100: '#605443',
-          200: '#3c352a',
-          300: '#3a301d',
-          400: '#52351e',
-          500: '#18140c',
+          100: '#4a2824',
+          200: '#261a1a',
+          300: '#2e1512',
+          400: '#5a1c12',
+          500: '#0d0909',
         },
-        link: '#936039',
+        link: '#e0481f',
         gray: {
           100: '#f9f9f9',
           200: '#eeeeee',
@@ -48,11 +48,11 @@ module.exports = {
           500: '#801c13',
         },
         orange: {
-          100: '#fef0e4',
-          200: '#fbcfa6',
-          300: '#f7861b',
-          400: '#b55e0c',
-          500: '#7a3f08',
+          100: '#ffede6',
+          200: '#ffc2a8',
+          300: '#ff6a1f',
+          400: '#d9360b',
+          500: '#8c1f08',
         },
         yellow: {
           100: '#fef9de',
@@ -97,13 +97,13 @@ module.exports = {
           500: '#444e5a',
         },
         dark: {
-          100: '#b79d7e', // @portage
-          200: '#736559', // @waikawa-grey
-          300: '#3e362f', // @pickled-bluewood
-          400: '#312a25', // @cloud-burst
-          500: '#28221d', // @big-stone
-          600: '#1b1612', // @dark-body
-          700: '#98a2b6',
+          100: '#d9623f', // @portage
+          200: '#6b2a1f', // @waikawa-grey
+          300: '#2a2224', // @pickled-bluewood
+          400: '#1a1718', // @cloud-burst
+          500: '#121011', // @big-stone
+          600: '#080707', // @dark-body
+          700: '#a89c9c',
         },
       },
     },

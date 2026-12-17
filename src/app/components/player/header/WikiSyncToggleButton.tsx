@@ -15,7 +15,7 @@ const WikiSyncToggleButton: React.FC<WikiSyncToggleButtonProps> = ({ getToggleBu
       onClick: () => { fetch('https://chisel.weirdgloop.org/t/dps/rl'); },
     }) as object}
     type="button"
-    className="transition-all hover:scale-105 hover:text-white border border-body-500 bg-[#3e2816] p-0.5 rounded-md dark:bg-dark-300 dark:border-dark-200 flex items-center gap-1 w-8"
+    className="transition-all hover:scale-105 hover:text-white border border-body-500 bg-[#4a140c] p-0.5 rounded-md dark:bg-dark-300 dark:border-dark-200 flex items-center gap-1 w-8"
     data-tooltip-id="tooltip"
     data-tooltip-content="Load data from RuneLite"
   >

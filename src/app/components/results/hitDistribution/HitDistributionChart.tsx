@@ -52,7 +52,7 @@ const HitDistributionChart: React.FC<{ data: ChartEntry[] }> = ({ data }) => {
         <CartesianGrid stroke="gray" strokeDasharray="5 5" />
         <Tooltip
           content={(props) => <HitDistributionTooltip {...props} />}
-          cursor={{ fill: '#3c3226' }}
+          cursor={{ fill: '#3a1c17' }}
         />
         <Bar dataKey="value" fill="tan" isAnimationActive={false} />
       </BarChart>

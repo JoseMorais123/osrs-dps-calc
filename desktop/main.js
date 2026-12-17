@@ -40,9 +40,9 @@ app.whenReady().then(() => {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   const scrollbarCss = `
     ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #1b1612; }
-    ::-webkit-scrollbar-thumb { background: #4a3f35; border: 2px solid #1b1612; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb:hover { background: #c2410c; }`;
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #080707; }
+    ::-webkit-scrollbar-thumb { background: #5a1c12; border: 2px solid #080707; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff6a1f; }`;
   win.webContents.on('did-finish-load', () => win.webContents.insertCSS(scrollbarCss));
   win.loadURL(devUrl || 'app://calc/osrs-dps/');
   app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus(); });

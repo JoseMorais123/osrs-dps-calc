@@ -9,7 +9,7 @@ const ShareLoadoutButton: React.FC = () => {
     <>
       <button
         type="button"
-        className="transition-all hover:scale-105 hover:text-white border border-body-500 bg-[#3e2816] py-1.5 px-2.5 rounded-md dark:bg-dark-300 dark:border-dark-200 flex items-center gap-1"
+        className="transition-all hover:scale-105 hover:text-white border border-body-500 bg-[#4a140c] py-1.5 px-2.5 rounded-md dark:bg-dark-300 dark:border-dark-200 flex items-center gap-1"
         onClick={() => setIsOpen(true)}
       >
         <IconShare2 size={20} aria-label="Share loadout" />
