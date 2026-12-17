@@ -1,7 +1,10 @@
 const { app, BrowserWindow, protocol, net, shell, session, Menu } = require('electron');
 const path = require('path');
 const { pathToFileURL } = require('url');
+// Set by dev.js: load the live development server instead of the built files.
+const devUrl = process.env.DEV_URL;
 const root = path.join(__dirname, 'out');
+const cdn = path.join(__dirname, '..', 'cdn');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 if (!app.requestSingleInstanceLock()) app.quit();
 app.whenReady().then(() => {
@@ -12,6 +15,18 @@ app.whenReady().then(() => {
     if (!file.startsWith(root + path.sep)) return new Response('Not found', { status: 404 });
     return net.fetch(pathToFileURL(file).toString());
   });
+  if (devUrl) {
+    // The dev server doesn't serve the images and data, so read them from the cdn folder.
+    protocol.handle('http', (req) => {
+      const { hostname, pathname } = new URL(req.url);
+      const prefix = '/osrs-dps/cdn/';
+      if (hostname === 'localhost' && pathname.startsWith(prefix)) {
+        const file = path.join(cdn, decodeURIComponent(pathname.slice(prefix.length)));
+        if (file.startsWith(cdn + path.sep)) return net.fetch(pathToFileURL(file).toString());
+      }
+      return net.fetch(req, { bypassCustomProtocolHandlers: true });
+    });
+  }
   // Let the bundled page read the wiki's share-link and lookup endpoints.
   session.defaultSession.webRequest.onHeadersReceived(
     { urls: ['https://tools.runescape.wiki/*', 'https://oldschool.runescape.wiki/*'] },
@@ -29,7 +44,7 @@ app.whenReady().then(() => {
     ::-webkit-scrollbar-thumb { background: #4a3f35; border: 2px solid #1b1612; border-radius: 8px; }
     ::-webkit-scrollbar-thumb:hover { background: #c2410c; }`;
   win.webContents.on('did-finish-load', () => win.webContents.insertCSS(scrollbarCss));
-  win.loadURL('app://calc/osrs-dps/');
+  win.loadURL(devUrl || 'app://calc/osrs-dps/');
   app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus(); });
 });
 app.on('window-all-closed', () => app.quit());
