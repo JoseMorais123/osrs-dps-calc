@@ -1,7 +1,7 @@
 'use client';
 
 import type { NextPage } from 'next';
-import MonsterContainer from '@/app/components/monster/MonsterContainer';
+import NpcPanel from '@/app/components/monster/NpcPanel';
 import { Tooltip } from 'react-tooltip';
 import React, { Suspense } from 'react';
 import { ToastContainer } from 'react-toastify';
@@ -22,7 +22,7 @@ const Home: NextPage = () => (
     <div className="max-w-[1420px] mx-auto mt-4 md:mb-8">
       <div className="flex gap-2 flex-wrap justify-center">
         <PlayerContainer />
-        <MonsterContainer />
+        <NpcPanel />
         <PlayerVsNPCResultsContainer />
       </div>
     </div>

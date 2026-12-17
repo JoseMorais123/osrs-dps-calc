@@ -88,6 +88,7 @@ export function startStores(root: RootStore, { persistState }: InitialLoadResult
     root.monster.start(),
     root.loadouts.start(),
     root.calc.start(worker),
+    root.startExtras(),
     root.start({ persistState }),
   ];
 

@@ -5,7 +5,8 @@ import { makeAutoObservable, reaction } from 'mobx';
 import { PartialDeep } from 'type-fest';
 import { LoadoutId, Player } from '@/types/Player';
 import { Monster } from '@/types/Monster';
-import { CalcStore } from '@/state/CalcStore';
+import { CalcStore, CalcPreferences } from '@/state/CalcStore';
+import { CalcWorker } from '@/worker/CalcWorker';
 import LoadoutStore from '@/state/LoadoutStore';
 import { MonsterStore } from '@/state/MonsterStore';
 import { PreferencesStore } from '@/state/PreferencesStore';
@@ -15,6 +16,22 @@ import {
 } from '@/state/serialization';
 
 const STATE_KEY = 'dps-calc-state';
+
+// the extra comparison charts are not shown in this app, so never ask for their data
+const RESULT_PREFS: CalcPreferences = { hitDistsHideZeros: false, showTtkComparison: false, showLoadoutComparison: false };
+
+export const MAX_EXTRA_NPCS = 5;
+
+type StopFn = () => void;
+
+/**
+ * An additional NPC that every loadout is calculated against. It has its own monster and calculation state.
+ */
+export interface ExtraNpc {
+  id: number;
+  monster: MonsterStore;
+  calc: CalcStore;
+}
 
 /**
  * The exported data version, which can be used to perform lazy migrations on load,
@@ -37,6 +54,9 @@ export interface ImportableData {
   selectedLoadout: LoadoutId;
 
   monster: Monster;
+
+  // additional NPCs; absent in older saved data
+  extraMonsters?: Monster[];
 }
 
 /**
@@ -53,7 +73,19 @@ export default class RootStore {
 
   readonly loadouts = new LoadoutStore(this.monster, this.preferences);
 
-  readonly calc = new CalcStore(this.loadouts, this.monster, this.preferences, this.ui);
+  readonly calc = new CalcStore(this.loadouts, this.monster, RESULT_PREFS, this.ui);
+
+  /** NPCs after the first one. */
+  extras: ExtraNpc[] = [];
+
+  /** 0 is the main NPC, 1+ are the entries of `extras`. */
+  activeNpc = 0;
+
+  #nextNpcId = 1;
+
+  #running = false;
+
+  #extraStops = new Map<number, StopFn>();
 
   constructor() {
     makeAutoObservable(this, {
@@ -65,6 +97,85 @@ export default class RootStore {
     }, { autoBind: true });
   }
 
+  private createExtra(saved?: Monster): ExtraNpc {
+    const monster = new MonsterStore();
+    if (saved) {
+      monster.load(resolveMonsterDefinition(saved), saved.inputs ?? {});
+    }
+    const id = this.#nextNpcId;
+    this.#nextNpcId += 1;
+    return { id, monster, calc: new CalcStore(this.loadouts, monster, RESULT_PREFS, this.ui) };
+  }
+
+  private startExtra(extra: ExtraNpc) {
+    // each NPC needs its own worker, since a worker only keeps the latest request of each kind
+    const worker = new CalcWorker();
+    worker.initWorker();
+    const stops = [extra.monster.start(), extra.calc.start(worker)];
+    this.#extraStops.set(extra.id, () => {
+      stops.forEach((stop) => stop());
+      worker.shutdown();
+    });
+  }
+
+  private stopExtra(extra: ExtraNpc) {
+    this.#extraStops.get(extra.id)?.();
+    this.#extraStops.delete(extra.id);
+  }
+
+  /**
+   * Start the calculations of all extra NPCs, and of any added later. Returns a function to stop them.
+   */
+  startExtras(): () => void {
+    this.#running = true;
+    this.extras.forEach((extra) => this.startExtra(extra));
+    return () => {
+      this.#running = false;
+      this.extras.forEach((extra) => this.stopExtra(extra));
+    };
+  }
+
+  addNpc() {
+    if (this.extras.length >= MAX_EXTRA_NPCS) {
+      return;
+    }
+    const extra = this.createExtra();
+    this.extras.push(extra);
+    this.activeNpc = this.extras.length;
+    if (this.#running) {
+      this.startExtra(extra);
+    }
+  }
+
+  /**
+   * @param index the position in `extras`
+   */
+  removeNpc(index: number) {
+    const [removed] = this.extras.splice(index, 1);
+    if (!removed) {
+      return;
+    }
+    this.stopExtra(removed);
+    if (this.activeNpc === index + 1) {
+      this.activeNpc = index;
+    } else if (this.activeNpc > index + 1) {
+      this.activeNpc -= 1;
+    }
+  }
+
+  selectNpc(position: number) {
+    this.activeNpc = Math.min(Math.max(position, 0), this.extras.length);
+  }
+
+  private replaceExtras(saved: Monster[]) {
+    this.extras.forEach((extra) => this.stopExtra(extra));
+    this.extras = saved.slice(0, MAX_EXTRA_NPCS).map((m) => this.createExtra(m));
+    this.activeNpc = 0;
+    if (this.#running) {
+      this.extras.forEach((extra) => this.startExtra(extra));
+    }
+  }
+
   /**
    * The shortlink and browser storage format.
    */
@@ -73,6 +184,7 @@ export default class RootStore {
       serializationVersion: IMPORT_VERSION,
       loadouts: this.loadouts.loadouts.map((l) => l.snapshot),
       monster: this.monster.snapshot,
+      extraMonsters: this.extras.map((e) => e.monster.snapshot),
       selectedLoadout: this.loadouts.selectedUuid,
     };
   }
@@ -118,6 +230,7 @@ export default class RootStore {
       }
     }
 
+    this.replaceExtras(data.extraMonsters ?? []);
     this.loadouts.replaceAll(data.loadouts.map(toPlayerPatch), data.selectedLoadout);
   }
 }

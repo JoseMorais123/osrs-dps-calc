@@ -1,4 +1,5 @@
 import React from 'react';
+import NpcTabs from '@/app/components/monster/NpcTabs';
 import MonsterHeader from '@/app/components/monster/MonsterHeader';
 import MonsterNotices from '@/app/components/monster/MonsterNotices';
 import MonsterSelect from '@/app/components/monster/MonsterSelect';
@@ -13,6 +14,7 @@ const MonsterContainer: React.FC = () => (
     <div
       className="bg-tile dark:bg-dark-300 sm:rounded-lg mt-6 text-black dark:text-white shadow-lg"
     >
+      <NpcTabs />
       <MonsterHeader />
       <MonsterNotices />
       <div className="py-4 px-4">

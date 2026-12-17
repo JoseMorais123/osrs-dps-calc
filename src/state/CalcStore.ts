@@ -13,8 +13,13 @@ import { CompareRequest, LoadoutCalcData, WorkerRequestType } from '@/worker/Cal
 import type { CalcWorker } from '@/worker/CalcWorker';
 import LoadoutStore from '@/state/LoadoutStore';
 import { MonsterStore } from '@/state/MonsterStore';
-import { PreferencesStore } from '@/state/PreferencesStore';
-import { UIStore } from '@/state/UIStore';
+import type { PreferencesStore } from '@/state/PreferencesStore';
+import type { UIStore } from '@/state/UIStore';
+import { calculateEquipmentBonusesFromGear } from '@/lib/Equipment';
+
+export type CalcPreferences = Pick<PreferencesStore, 'hitDistsHideZeros' | 'showTtkComparison' | 'showLoadoutComparison'>;
+
+export type CalcUI = Pick<UIStore, 'debug' | 'compareXAxis' | 'compareY'>;
 
 export interface UserIssue {
   type: UserIssueType;
@@ -100,11 +105,11 @@ export class CalcStore {
 
   readonly #monster: MonsterStore;
 
-  readonly #preferences: PreferencesStore;
+  readonly #preferences: CalcPreferences;
 
-  readonly #ui: UIStore;
+  readonly #ui: CalcUI;
 
-  constructor(loadouts: LoadoutStore, monster: MonsterStore, preferences: PreferencesStore, ui: UIStore) {
+  constructor(loadouts: LoadoutStore, monster: MonsterStore, preferences: CalcPreferences, ui: CalcUI) {
     this.#loadouts = loadouts;
     this.#monster = monster;
     this.#preferences = preferences;
@@ -119,7 +124,21 @@ export class CalcStore {
 
   get request(): CalcRequest {
     return {
-      loadouts: new Map(this.#loadouts.loadouts.map((l) => [l.uuid, l.snapshot])),
+      loadouts: new Map(this.#loadouts.loadouts.map((l) => {
+        // gear bonuses can depend on the monster (e.g. Tombs of Amascut), so work them out for this one
+        const snapshot = l.snapshot;
+        if (l.manualBonuses !== null) {
+          return [l.uuid, snapshot] as const;
+        }
+        const gear = calculateEquipmentBonusesFromGear(snapshot, { id: this.#monster.id });
+        return [l.uuid, {
+          ...snapshot,
+          bonuses: gear.bonuses,
+          offensive: gear.offensive,
+          defensive: gear.defensive,
+          attackSpeed: gear.attackSpeed,
+        }] as const;
+      })),
       monster: this.#monster.snapshot,
       calcOpts: {
         hitDistHideMisses: this.#preferences.hitDistsHideZeros,

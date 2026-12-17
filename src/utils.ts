@@ -156,6 +156,10 @@ export const calculateCombatLevel = (s: PlayerSkills) => {
 
 export const getWikiImage = (filename: string) => `https://oldschool.runescape.wiki/images/${filename.replaceAll(' ', '_')}?11111`;
 
+export const npcLabel = (definition: { name?: string, version?: string }): string => (
+  `${definition.name || 'Custom NPC'}${definition.version ? ` (${definition.version})` : ''}`
+);
+
 export const getCdnImage = (filename: string) => `/osrs-dps/cdn/${filename}`;
 
 export const isDevServer = () => process.env.NODE_ENV === 'development';
