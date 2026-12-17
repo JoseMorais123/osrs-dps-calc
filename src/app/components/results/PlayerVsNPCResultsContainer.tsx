@@ -40,11 +40,11 @@ const ResultsContainer: React.FC = observer(() => {
 
   return (
     <div className="grow basis-1/4 md:mt-9 flex flex-col gap-4">
-      <ResultsCard title={multiple ? `NPC 1: ${npcLabel(root.monster.definition)}` : 'Results'} />
+      <ResultsCard title={multiple ? `${npcLabel(root.monster.definition)}` : 'Results'} />
       {root.extras.map((extra, i) => (
         <MonsterContext.Provider key={extra.id} value={extra.monster}>
           <CalcStoreContext.Provider value={extra.calc}>
-            <ResultsCard title={`NPC ${i + 2}: ${npcLabel(extra.monster.definition)}`} />
+            <ResultsCard title={`${npcLabel(extra.monster.definition)}`} />
           </CalcStoreContext.Provider>
         </MonsterContext.Provider>
       ))}
